@@ -5,7 +5,21 @@ browse and register for student-organization events, and organization officers
 manage their events and see who registered. Data is stored in PostgreSQL (local or Supabase).
 
 - **Project Development 1** – Account feature (registration, login/logout, role dashboards, profile)
-- **Project Development 2** – Core feature: **Event Registration** (this increment)
+- **Project Development 2** – Core feature: **Event Registration**
+- **Project Development 3** – Hardening
+- **Project Development 4** – Deployment and Final SRS (`docs/IM2System-Reyna-Albert-G05-SRS.pdf`)
+
+**Live site:** https://im2system-reyna-albert-g05.onrender.com
+(free hosting sleeps when idle, so the first load can take about a minute)
+
+### Test accounts (test passwords only)
+
+| Role | Username | Password |
+|---|---|---|
+| Admin | `admin` | `Demo-Admin-2026!` |
+| Member + ITSS officer | `officer` | `Demo-Officer-2026!` |
+| Member (student) | `student` | `Demo-Student-2026!` |
+| Member without student details | `member` | `Demo-Member-2026!` |
 
 ## Core feature: Event Registration (PD2)
 
@@ -184,6 +198,27 @@ templates/         base layout, accounts pages, events pages, partials
 static/css/app.css styling
 docs/              Project Development reports
 ```
+
+## Deployment (PD4)
+
+The live site runs on **Render** (free web service) with a **Supabase** PostgreSQL database.
+
+1. **Supabase:** create a project, then copy the *Session pooler* connection details
+   (Connect button). The direct connection is IPv6-only and Render cannot reach it.
+2. **Render:** New → Web Service → connect this repository, branch `main`.
+   - Build command: `bash build.sh` (installs requirements, runs `collectstatic`, `migrate`,
+     `create_demo_users` and `seed_events`)
+   - Start command: `gunicorn config.wsgi`
+3. **Environment variables** on Render (never in the code):
+   `SECRET_KEY` (Generate), `DEBUG=False`, `COOKIE_SECURE=True`, `SITE_NAME`,
+   `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT=5432`, `DB_SSLMODE=require`,
+   `PYTHON_VERSION`, and the four `DEMO_*_PASSWORD` values.
+   Render's domain is added to `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` automatically
+   from `RENDER_EXTERNAL_HOSTNAME`.
+4. Production settings: WhiteNoise serves static files, gunicorn serves the app,
+   HTTPS is enforced with secure cookies, and the custom 404/500 pages show because DEBUG is off.
+5. Every push to `main` redeploys. Uploaded profile photos live on Render's disk and are
+   cleared on redeploy.
 
 ## Secrets
 
