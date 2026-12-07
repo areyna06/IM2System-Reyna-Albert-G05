@@ -4,7 +4,7 @@
 {% block content %}
 <div class="card">
   <h1>{% if event %}Edit “{{ event.title }}”{% else %}New event{% endif %}</h1>
-  <p class="muted">Fields marked <span class="req">*</span> are required.</p>
+  <p class="muted">Fields marked <span class="req">*</span> are required</p>
   <form method="post" novalidate>
     {% csrf_token %}
     {% include "partials/form_errors.html" %}

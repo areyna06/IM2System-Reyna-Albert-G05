@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Participants · {{ event.title }}{% endblock %}
 {% block content %}
-<p><a href="{% url 'manage_events' %}">&larr; Manage events</a></p>
+<a class="back" href="{% url 'manage_events' %}">&larr; Manage events</a>
 <div class="page-head">
-  <div><span class="badge badge-admin">Organizer</span><h1>Participants</h1>
+  <div><h1>Participants</h1>
     <p class="muted"><a href="{% url 'event_detail' event.pk %}">{{ event.title }}</a> · {{ event.start_datetime|date:"M j, Y g:i A" }} · {{ event.registered_count }} of {{ event.capacity }} slots taken</p></div>
 </div>
 <form method="get" class="filters card">
@@ -11,7 +11,7 @@
   <div class="field"><label for="show">Show</label>
     <select id="show" name="show"><option value="active">Registered only</option><option value="all" {% if show == "all" %}selected{% endif %}>Include cancelled</option></select>
   </div>
-  <div class="actions" style="margin:0"><button class="btn btn-primary" type="submit">Search</button>{% if q or show == "all" %}<a class="btn" href="{% url 'event_participants' event.pk %}">Clear</a>{% endif %}</div>
+  <div class="actions flush"><button class="btn btn-primary" type="submit">Search</button>{% if q or show == "all" %}<a class="btn" href="{% url 'event_participants' event.pk %}">Clear</a>{% endif %}</div>
 </form>
 <div class="card">
   <div class="table-wrap">
