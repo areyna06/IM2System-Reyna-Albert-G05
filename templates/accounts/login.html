@@ -3,7 +3,7 @@
 {% block container_class %}narrow{% endblock %}
 {% block content %}
 <div class="card auth-card">
-  <div class="auth-head"><span class="brand-dot lg"></span><h1>Log in</h1><p class="muted">Welcome to {{ SITE_NAME }}.</p></div>
+  <div class="auth-head"><h1>Log in</h1><p class="muted">Browse and register for student organization events</p></div>
   <form method="post" novalidate>
     {% csrf_token %}
     {% include "partials/form_errors.html" %}
@@ -11,6 +11,6 @@
     <input type="hidden" name="next" value="{{ next }}">
     <button type="submit" class="btn btn-primary btn-block">Log in</button>
   </form>
-  <p class="muted center">No account yet? <a href="{% url 'register' %}">Create one</a></p>
+  <p class="muted center auth-foot">No account yet? <a href="{% url 'register' %}">Create one</a></p>
 </div>
 {% endblock %}

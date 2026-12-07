@@ -2,7 +2,7 @@
 {% block title %}My events{% endblock %}
 {% block content %}
 <div class="page-head">
-  <div><h1>My events</h1><p class="muted">Events you registered for.</p></div>
+  <div><h1>My events</h1><p class="muted">Events you registered for</p></div>
   <a class="btn btn-primary" href="{% url 'event_list' %}">Browse events</a>
 </div>
 {% if not has_student_profile %}
@@ -18,7 +18,7 @@
       {% for reg in upcoming %}
         <tr>
           <td><a href="{% url 'event_detail' reg.event.pk %}"><strong>{{ reg.event.title }}</strong></a><div class="muted small">{{ reg.event.organization.acronym }}</div></td>
-          <td>{{ reg.event.start_datetime|date:"M j, Y" }}<div class="muted small">{{ reg.event.start_datetime|date:"g:i A" }}</div></td>
+          <td><div class="when"><span class="stub sm"><span class="stub-m">{{ reg.event.start_datetime|date:"M" }}</span><span class="stub-d">{{ reg.event.start_datetime|date:"j" }}</span></span><div>{{ reg.event.start_datetime|date:"D, Y" }}<div class="muted small">{{ reg.event.start_datetime|date:"g:i A" }}</div></div></div></td>
           <td>{{ reg.event.venue.name }}</td>
           <td>{% if reg.event.is_cancelled %}<span class="badge status-cancelled">Event cancelled</span>{% else %}<span class="badge status-{{ reg.status|lower }}">{{ reg.get_status_display }}</span>{% endif %}</td>
           <td class="row-actions">

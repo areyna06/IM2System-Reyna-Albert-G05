@@ -3,7 +3,7 @@
 {% block container_class %}narrow{% endblock %}
 {% block content %}
 <div class="card auth-card">
-  <div class="auth-head"><span class="brand-dot lg"></span><h1>Create account</h1><p class="muted">Fields marked * are required.</p></div>
+  <div class="auth-head"><h1>Create account</h1><p class="muted">Fields marked <span class="req">*</span> are required</p></div>
   <form method="post" novalidate>
     {% csrf_token %}
     {% include "partials/form_errors.html" %}
@@ -17,6 +17,6 @@
     {% with field=form.password2 %}{% include "partials/field.html" %}{% endwith %}
     <button type="submit" class="btn btn-primary btn-block">Create account</button>
   </form>
-  <p class="muted center">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+  <p class="muted center auth-foot">Already registered? <a href="{% url 'login' %}">Log in</a></p>
 </div>
 {% endblock %}

@@ -43,7 +43,7 @@ class LoginView(auth_views.LoginView):
         response = super().form_valid(form)
         if form.cleaned_data.get("remember_me"):
             self.request.session.set_expiry(60 * 60 * 24 * 14)  # two weeks
-        messages.success(self.request, f"Welcome back, {self.request.user.first_name or self.request.user.username}!")
+        messages.success(self.request, f"Signed in as {self.request.user.first_name or self.request.user.username}")
         return response
 
 

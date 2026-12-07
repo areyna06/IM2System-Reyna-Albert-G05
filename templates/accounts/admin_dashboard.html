@@ -2,7 +2,7 @@
 {% block title %}Admin dashboard{% endblock %}
 {% block content %}
 <div class="page-head">
-  <div><span class="badge badge-admin">Admin</span><h1>Admin dashboard</h1><p class="muted">Signed in as {{ user.get_full_name|default:user.username }}.</p></div>
+  <div><h1>Admin dashboard</h1><p class="muted">{{ user.get_full_name|default:user.username }} · Admin</p></div>
   <a class="btn" href="{% url 'admin:accounts_user_changelist' %}">Manage users</a>
 </div>
 <div class="stats">
@@ -11,8 +11,8 @@
   <div class="card stat"><span class="stat-label">Members</span><span class="stat-value">{{ member_count }}</span></div>
 </div>
 <div class="card">
-  <div class="page-head" style="margin-bottom:0.6rem"><h2 style="margin:0">Events</h2><div class="actions" style="margin:0"><a class="btn btn-sm" href="{% url 'event_list' %}">Browse</a><a class="btn btn-sm" href="{% url 'manage_events' %}">Manage all events</a></div></div>
-  <div class="stats" style="margin:0">
+  <div class="section-head"><h2>Events</h2><div class="actions flush"><a class="btn btn-sm" href="{% url 'event_list' %}">Browse</a><a class="btn btn-sm" href="{% url 'manage_events' %}">Manage all events</a></div></div>
+  <div class="stats flush">
     <div class="stat"><span class="stat-label">Active events</span><span class="stat-value">{{ event_count }}</span></div>
     <div class="stat"><span class="stat-label">Open for registration</span><span class="stat-value">{{ open_event_count }}</span></div>
     <div class="stat"><span class="stat-label">Active registrations</span><span class="stat-value">{{ registration_count }}</span></div>
@@ -28,7 +28,7 @@
         <tr>
           <td><strong>{{ u.get_full_name|default:u.username }}</strong><div class="muted small">@{{ u.username }}</div></td>
           <td>{{ u.email }}</td>
-          <td><span class="badge {% if u.is_admin_role %}badge-admin{% else %}badge-member{% endif %}">{{ u.get_role_display }}</span></td>
+          <td><span class="badge {% if u.is_admin_role %}badge-admin{% endif %}">{{ u.get_role_display }}</span></td>
           <td class="muted">{{ u.date_joined|date:"M j, Y" }}</td>
         </tr>
       {% empty %}<tr><td colspan="4" class="muted">No users yet.</td></tr>{% endfor %}

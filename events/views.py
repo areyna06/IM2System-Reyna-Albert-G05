@@ -236,7 +236,7 @@ def event_register(request, pk):
             messages.success(request, f"You are registered again for “{event.title}”.")
         else:
             EventRegistration.objects.create(event=event, student=student)
-            messages.success(request, f"You are registered for “{event.title}”. See you there!")
+            messages.success(request, f"You are registered for “{event.title}”.")
     if event.status == Event.Status.DRAFT:
         return redirect("event_list")  # students can't open a draft's detail page
     return redirect("event_detail", pk=pk)

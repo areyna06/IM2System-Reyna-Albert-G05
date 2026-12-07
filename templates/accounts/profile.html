@@ -8,7 +8,7 @@
     {% else %}<div class="avatar avatar-fallback">{{ profile_user.initials }}</div>{% endif %}
     <div>
       <h1>{{ profile_user.get_full_name|default:profile_user.username }}</h1>
-      <p class="muted">@{{ profile_user.username }} · <span class="badge {% if profile_user.is_admin_role %}badge-admin{% else %}badge-member{% endif %}">{{ profile_user.get_role_display }}</span></p>
+      <p class="muted">@{{ profile_user.username }} · <span class="badge {% if profile_user.is_admin_role %}badge-admin{% endif %}">{{ profile_user.get_role_display }}</span></p>
     </div>
   </div>
   <dl class="kv">
@@ -19,7 +19,7 @@
     <dt>Member since</dt><dd>{{ profile_user.date_joined|date:"F j, Y" }}</dd>
   </dl>
   {% if profile_user.is_member_role %}
-  <h2 style="margin-top:1.4rem">Student details</h2>
+  <h2>Student details</h2>
   {% if student %}
   <dl class="kv">
     <dt>Student number</dt><dd>{{ student.student_number }}</dd>
@@ -27,7 +27,7 @@
     <dt>Year level</dt><dd>Year {{ student.year_level }}</dd>
   </dl>
   {% else %}
-  <p class="muted">Not added yet. You need these to register for events.</p>
+  <p class="muted">Not added yet. You need these to register for events</p>
   {% endif %}
   {% endif %}
   <div class="actions">

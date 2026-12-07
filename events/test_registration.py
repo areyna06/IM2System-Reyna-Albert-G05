@@ -39,7 +39,7 @@ class BrowseAndDetailTests(EventTestBase):
         self.assertContains(resp, "Python Night")
         self.assertNotContains(resp, "Git Basics")
         resp = self.client.get(reverse("event_list"), {"q": "nothing-like-this"})
-        self.assertContains(resp, "No events match your search.")
+        self.assertContains(resp, "No events match your search")
 
     def test_detail_shows_remaining_slots(self):
         event = self.make_event(capacity=5)

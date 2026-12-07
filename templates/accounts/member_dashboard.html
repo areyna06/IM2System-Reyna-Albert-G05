@@ -2,13 +2,13 @@
 {% block title %}My dashboard{% endblock %}
 {% block content %}
 <div class="page-head">
-  <div><span class="badge badge-member">Member</span><h1>Hi, {{ user.first_name|default:user.username }}</h1><p class="muted">Here's your account at a glance.</p></div>
+  <div><h1>My dashboard</h1><p class="muted">{{ user.get_full_name|default:user.username }} · Member{% if is_organizer %} and organizer{% endif %}</p></div>
 </div>
 <div class="grid-2">
   <div class="card">
     <h2>Profile completeness</h2>
     <div class="progress"><div class="progress-bar" style="width: {{ completeness }}%"></div></div>
-    <p class="muted">{{ completeness }}% complete{% if completeness < 100 %} — add your missing details.{% else %}. Nice!{% endif %}</p>
+    <p class="muted">{{ completeness }}% complete{% if completeness < 100 %}, add your missing details{% endif %}</p>
     <a class="btn" href="{% url 'profile_edit' %}">Edit profile</a>
   </div>
   <div class="card">
@@ -22,24 +22,28 @@
   </div>
 </div>
 <div class="card">
-  <div class="page-head" style="margin-bottom:0.6rem">
-    <h2 style="margin:0">My upcoming events ({{ upcoming_count }})</h2>
-    <div class="actions" style="margin:0"><a class="btn btn-sm" href="{% url 'my_events' %}">My events</a><a class="btn btn-sm btn-primary" href="{% url 'event_list' %}">Browse {{ open_events }} open event{{ open_events|pluralize }}</a></div>
+  <div class="section-head">
+    <h2>My upcoming events ({{ upcoming_count }})</h2>
+    <div class="actions flush"><a class="btn btn-sm" href="{% url 'my_events' %}">My events</a><a class="btn btn-sm btn-primary" href="{% url 'event_list' %}">Browse {{ open_events }} open event{{ open_events|pluralize }}</a></div>
   </div>
   {% if not has_student_profile %}<div class="alert alert-info">Add your <a href="{% url 'student_profile_edit' %}">student details</a> so you can register for events.</div>{% endif %}
+  <ul class="event-rows">
   {% for reg in upcoming %}
-    <p style="margin:0.4rem 0"><a href="{% url 'event_detail' reg.event.pk %}"><strong>{{ reg.event.title }}</strong></a>
-      <span class="muted"> · {{ reg.event.start_datetime|date:"D, M j · g:i A" }} · {{ reg.event.venue.name }}</span></p>
+    <li>
+      <span class="stub sm"><span class="stub-m">{{ reg.event.start_datetime|date:"M" }}</span><span class="stub-d">{{ reg.event.start_datetime|date:"j" }}</span></span>
+      <div><a href="{% url 'event_detail' reg.event.pk %}">{{ reg.event.title }}</a>
+        <div class="muted">{{ reg.event.start_datetime|date:"D · g:i A" }} · {{ reg.event.venue.name }}</div></div>
+    </li>
   {% empty %}
-    <p class="muted">You have not registered for any upcoming events yet.</p>
+    <li class="muted">You have not registered for any upcoming events yet</li>
   {% endfor %}
+  </ul>
 </div>
 {% if is_organizer %}
 <div class="card">
-  <span class="badge badge-admin">Organizer</span>
-  <h2 style="margin-top:0.5rem">Your organization's events</h2>
+  <h2>Your organization's events</h2>
   <p class="muted">You are an active officer, so you can add, edit, cancel and delete your organization's events.</p>
-  <div class="actions"><a class="btn btn-primary" href="{% url 'manage_events' %}">Manage events</a><a class="btn" href="{% url 'event_create' %}">+ New event</a></div>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'manage_events' %}">Manage events</a><a class="btn" href="{% url 'event_create' %}">New event</a></div>
 </div>
 {% endif %}
 {% endblock %}

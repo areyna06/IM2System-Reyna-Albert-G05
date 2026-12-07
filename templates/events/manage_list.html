@@ -2,9 +2,9 @@
 {% block title %}Manage events{% endblock %}
 {% block content %}
 <div class="page-head">
-  <div><span class="badge badge-admin">Organizer</span><h1>Manage events</h1>
-    <p class="muted">Events of {% for org in organizations %}{{ org.acronym }}{% if not forloop.last %}, {% endif %}{% empty %}no organization{% endfor %}.</p></div>
-  <a class="btn btn-primary" href="{% url 'event_create' %}">+ New event</a>
+  <div><h1>Manage events</h1>
+    <p class="muted">Events of {% for org in organizations %}{{ org.acronym }}{% if not forloop.last %}, {% endif %}{% empty %}no organization{% endfor %}</p></div>
+  <a class="btn btn-primary" href="{% url 'event_create' %}">New event</a>
 </div>
 <form method="get" class="filters card">
   <div class="field"><label for="status">Status</label>
